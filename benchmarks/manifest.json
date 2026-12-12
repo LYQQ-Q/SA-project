@@ -1,0 +1,328 @@
+{
+  "name": "OctaBound C Loop & Array Bounds Benchmark Suite",
+  "total_cases": 46,
+  "cases": [
+    {
+      "id": "basic_fixed_fill",
+      "file": "loops_basic/01_fixed_fill.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Fixed-size local array initialization"
+    },
+    {
+      "id": "basic_param_sum",
+      "file": "loops_basic/02_param_sum.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Forward loop over symbolic-length array parameter"
+    },
+    {
+      "id": "basic_array_copy",
+      "file": "loops_basic/03_array_copy.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Copy n elements between two equal-length arrays"
+    },
+    {
+      "id": "basic_prefix_sum",
+      "file": "loops_basic/04_prefix_sum.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "In-place prefix sum reading a[i - 1] from i = 1"
+    },
+    {
+      "id": "basic_stride_two",
+      "file": "loops_basic/05_stride_two.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Stride-2 pairwise loop with guarded i + 1 < n"
+    },
+    {
+      "id": "basic_adjacent_diff",
+      "file": "loops_basic/06_adjacent_diff.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Adjacent element differences writing out[i] = a[i+1] - a[i]"
+    },
+    {
+      "id": "basic_do_while_scan",
+      "file": "loops_basic/07_do_while_scan.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "do-while scan guarded by n > 0"
+    },
+    {
+      "id": "basic_vla_init",
+      "file": "loops_basic/08_vla_init.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Variable-length array (VLA) initialization with assume(n >= 1)"
+    },
+    {
+      "id": "basic_nested_2d",
+      "file": "loops_basic/09_nested_2d_matrix.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Fixed 2D matrix initialization"
+    },
+    {
+      "id": "basic_short_circuit_search",
+      "file": "loops_basic/10_sentinel_search.c",
+      "category": "loops_basic",
+      "expected": "SAFE",
+      "description": "Linear search relying on C && short-circuit evaluation"
+    },
+    {
+      "id": "rel_reverse_countdown",
+      "file": "loops_relational/01_reverse_countdown.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Countdown loop from n - 1 down to 0"
+    },
+    {
+      "id": "rel_symmetric_reverse",
+      "file": "loops_relational/02_symmetric_reverse.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Reverse copy using affine reflection j = n - 1 - i (requires Octagon)"
+    },
+    {
+      "id": "rel_two_pointer_swap",
+      "file": "loops_relational/03_two_pointer_swap.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "In-place array reversal with converging two pointers l and r"
+    },
+    {
+      "id": "rel_octagon_sum_invariant",
+      "file": "loops_relational/04_two_pointer_sum_invariant.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Explicit octagonal sum invariant i + j == 10 (Zone cannot prove)"
+    },
+    {
+      "id": "rel_binary_search",
+      "file": "loops_relational/05_binary_search.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Classic binary search with mid = l + (r - l) / 2"
+    },
+    {
+      "id": "rel_insertion_sort",
+      "file": "loops_relational/06_insertion_sort.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Insertion sort with inner countdown loop & short-circuit guard"
+    },
+    {
+      "id": "rel_selection_sort",
+      "file": "loops_relational/07_selection_sort.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Selection sort tracking min_idx across nested loops"
+    },
+    {
+      "id": "rel_sliding_window",
+      "file": "loops_relational/08_sliding_window.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Fixed-size sliding window maintaining 0 <= l <= r < n"
+    },
+    {
+      "id": "rel_partition_lomuto",
+      "file": "loops_relational/09_partition_lomuto.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Quicksort Lomuto partition maintaining 0 <= i <= j < n"
+    },
+    {
+      "id": "rel_converging_sum",
+      "file": "loops_relational/10_countdown_sum_bound.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Symmetric converging pointers with l <= r"
+    },
+    {
+      "id": "rel_narrowing_threshold",
+      "file": "loops_relational/11_bounded_threshold_loop.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Post-loop access a[i] requiring narrowing / widening thresholds to prove i == 50 < 100"
+    },
+    {
+      "id": "rel_mirror_subscript",
+      "file": "loops_relational/12_mirror_access_expr.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Direct mirrored expression subscript a[n - 1 - i] inside loop (requires Octagon)"
+    },
+    {
+      "id": "svcomp_init_linear",
+      "file": "svcomp_adapted/01_array_init_linear.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP standard_init1_ground: two-phase init & read"
+    },
+    {
+      "id": "svcomp_copy_symbolic",
+      "file": "svcomp_adapted/02_array_copy_symbolic.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP standard_copy1_ground with symbolic length"
+    },
+    {
+      "id": "svcomp_min_idx",
+      "file": "svcomp_adapted/03_array_min_idx.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP standard_minInArray: track index of minimum and read after loop"
+    },
+    {
+      "id": "svcomp_octagon_mirror",
+      "file": "svcomp_adapted/04_diamond_loop_sum.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP relational sum invariant: i + j == 20 with mirrored indexing"
+    },
+    {
+      "id": "svcomp_nested_triangle",
+      "file": "svcomp_adapted/05_nested_triangle.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP nested-1: upper-triangular nested loops 0 <= i <= j < n"
+    },
+    {
+      "id": "svcomp_two_way_converge",
+      "file": "svcomp_adapted/06_two_way_converge.c",
+      "category": "svcomp_adapted",
+      "expected": "SAFE",
+      "description": "Adapted from SV-COMP converging counters maintaining x + y == 20"
+    },
+    {
+      "id": "rel_symbolic_narrowing",
+      "file": "loops_relational/13_post_loop_symbolic_narrowing.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Post-loop symbolic access a[i - 1] requiring Narrowing (thresholds alone cannot help symbolic n)"
+    },
+    {
+      "id": "rel_coupled_counter_oob",
+      "file": "loops_relational/14_coupled_counter_array.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Pure array access a[j] guarded only by i < 20 via octagonal invariant i + j == 19 (Zone fails)"
+    },
+    {
+      "id": "rel_coupled_half_meet",
+      "file": "loops_relational/15_coupled_half_meet.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Coupled counters meeting at midpoint i + j == 31 with post-loop accesses a[i] and a[j] (requires Octagon + Narrowing/Thresholds)"
+    },
+    {
+      "id": "rel_stride_post_loop",
+      "file": "loops_relational/16_stride_post_loop.c",
+      "category": "loops_relational",
+      "expected": "SAFE",
+      "description": "Stride-2 loop followed by post-loop access a[i] proving i <= 41 < 50 via narrowing/thresholds"
+    },
+    {
+      "id": "oob_off_by_one_le",
+      "file": "buggy_oob/01_off_by_one_le.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Classic off-by-one: i <= n instead of i < n"
+    },
+    {
+      "id": "oob_empty_array_first",
+      "file": "buggy_oob/02_empty_array_first.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Reading a[0] without checking n > 0"
+    },
+    {
+      "id": "oob_negative_const",
+      "file": "buggy_oob/03_negative_index_const.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Constant negative index a[-1] (definite OOB)"
+    },
+    {
+      "id": "oob_fixed_const",
+      "file": "buggy_oob/04_fixed_overflow_const.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Constant overflow a[10] on int a[10] (definite OOB)"
+    },
+    {
+      "id": "oob_reverse_start_n",
+      "file": "buggy_oob/05_reverse_missing_minus1.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Countdown starting at i = n instead of n - 1"
+    },
+    {
+      "id": "oob_reverse_underflow",
+      "file": "buggy_oob/06_reverse_underflow.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Countdown condition i >= -1 reaches a[-1]"
+    },
+    {
+      "id": "oob_prefix_sum_zero",
+      "file": "buggy_oob/07_prefix_sum_start0.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Prefix sum starting at i = 0 reads a[-1]"
+    },
+    {
+      "id": "oob_stride_unguarded",
+      "file": "buggy_oob/08_stride_no_guard.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Stride-2 loop checks i < n but accesses a[i + 1]"
+    },
+    {
+      "id": "oob_bsearch_wrong_r",
+      "file": "buggy_oob/09_bsearch_wrong_r.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Binary search initializes r = n with l <= r (mid can equal n)"
+    },
+    {
+      "id": "oob_two_pointer_r_n",
+      "file": "buggy_oob/10_two_pointer_wrong_r.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Two-pointer reversal starts r = n instead of n - 1"
+    },
+    {
+      "id": "oob_unchecked_param",
+      "file": "buggy_oob/11_unchecked_input_index.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Direct access with unvalidated user parameter idx"
+    },
+    {
+      "id": "oob_wrong_or_guard",
+      "file": "buggy_oob/12_wrong_branch_guard.c",
+      "category": "buggy_oob",
+      "expected": "OOB",
+      "description": "Logical OR instead of AND in bounds guard: if (idx >= 0 || idx < n)"
+    },
+    {
+      "id": "lim_polyhedra_2i",
+      "file": "limitations/01_polyhedra_scaled_index.c",
+      "category": "limitations",
+      "expected": "SAFE",
+      "description": "Requires general Polyhedra (2*i < m with m == 2*n); Octagon soundly reports WARNING"
+    },
+    {
+      "id": "lim_nonlinear_quad",
+      "file": "limitations/02_nonlinear_quadratic.c",
+      "category": "limitations",
+      "expected": "SAFE",
+      "description": "Requires nonlinear invariant (i*i < n); linear domains soundly report WARNING"
+    }
+  ]
+}
